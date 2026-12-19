@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const STEPS = [
-  { t: "Walk the land", p: "We visit your site with you, listen, and tell you honestly what it can hold." },
-  { t: "Design and fix the price", p: "Our architects draw it with you. Then one fixed price, line by line, before anything is built." },
-  { t: "Build, in the open", p: "A full-time site lead, a Friday update and a site you are always welcome to visit." },
-  { t: "The evening you arrive", p: "A walkthrough, the keys, and a ten-year structural warranty in writing." },
+  { t: "Percorrer o terreno", p: "Visitamos o terreno consigo, ouvimos e dizemos-lhe com honestidade o que ali se pode construir." },
+  { t: "Desenhar e fixar o preço", p: "Os nossos arquitectos desenham a casa consigo. Depois, um preço fixo, linha a linha, antes de se construir seja o que for." },
+  { t: "Construir, às claras", p: "Um encarregado de obra a tempo inteiro, notícias à sexta-feira e uma obra que pode visitar sempre que quiser." },
+  { t: "A noite em que chega a casa", p: "Uma visita guiada, as chaves e uma garantia estrutural de dez anos, por escrito." },
 ];
 
 type Line = { d: string; delay: number; speed: number; variant?: "thin" | "acc" };
@@ -19,13 +19,13 @@ const PLAN_LINES: Line[] = [
   { d: "M60 60H160M200 60H420", delay: 0.55, speed: 3, variant: "acc" },
 ];
 const PLAN_LABELS: [number, number, string][] = [
-  [222, 28, "32.00 m"],
-  [200, 110, "LIVING"],
-  [68, 110, "KITCHEN"],
-  [58, 210, "STUDY"],
+  [222, 28, "32,00 m"],
+  [200, 110, "SALA"],
+  [68, 110, "COZINHA"],
+  [47, 210, "ESCRITÓRIO"],
   [320, 96, "SUITE"],
-  [322, 195, "BEDS"],
-  [350, 257, "POOL"],
+  [322, 195, "QUARTOS"],
+  [350, 257, "PISCINA"],
 ];
 
 const HOLD_MS = 2400; // time to fill while held
@@ -152,15 +152,15 @@ export default function HowWeBuild() {
   return (
     <section
       id="how"
-      className="live-scope relative bg-[linear-gradient(180deg,transparent,rgba(28,37,46,.55)_18%,rgba(28,37,46,.55)_82%,transparent)] py-[clamp(100px,14vh,170px)]"
+      className="live-scope relative bg-[linear-gradient(180deg,transparent,rgba(19,51,98,.55)_18%,rgba(19,51,98,.55)_82%,transparent)] py-[clamp(100px,14vh,170px)]"
     >
       <div
         className={`wrap grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center gap-[clamp(40px,6vw,96px)] max-[900px]:grid-cols-1 ${done ? "complete" : ""}`}
       >
         <div className="rv">
           <div className="part">
-            <span className="mono mb-[18px] block text-accent">The method</span>
-            <h2 className="display h2 mb-4">How we build</h2>
+            <span className="mono mb-[18px] block text-accent">O método</span>
+            <h2 className="display h2 mb-4">Como construímos</h2>
           </div>
           <div className="part relative rounded-md border border-line bg-canvas/60 p-[clamp(18px,3vw,36px)]">
             <svg
@@ -168,7 +168,7 @@ export default function HowWeBuild() {
               className="plan block h-auto w-full"
               viewBox="0 0 480 320"
               role="img"
-              aria-label="A floor plan that draws itself as you hold the button"
+              aria-label="Uma planta que se desenha sozinha enquanto mantém o botão premido"
             >
               <g className="plan-grid" aria-hidden="true">
                 {[40, 120, 200, 280].map((y) => (
@@ -200,7 +200,7 @@ export default function HowWeBuild() {
                   {t}
                 </text>
               ))}
-              <circle className="beacon" cx="440" cy="60" r="4" fill="#8fc2b0" />
+              <circle className="beacon" cx="440" cy="60" r="4" fill="#fc8d3d" />
             </svg>
             <div className="mt-[22px] flex flex-wrap items-center gap-[18px]">
               <button
@@ -212,13 +212,13 @@ export default function HowWeBuild() {
                 aria-describedby="holdnote"
               >
                 <svg className="h-[30px] w-[30px] -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
-                  <circle cx="18" cy="18" r="15" fill="none" strokeWidth="2.5" stroke="rgba(143,194,176,.25)" />
-                  <circle className="hp-fill" cx="18" cy="18" r="15" fill="none" strokeWidth="2.5" strokeLinecap="round" stroke="#8fc2b0" pathLength={1} />
+                  <circle cx="18" cy="18" r="15" fill="none" strokeWidth="2.5" stroke="rgba(252,141,61,.25)" />
+                  <circle className="hp-fill" cx="18" cy="18" r="15" fill="none" strokeWidth="2.5" strokeLinecap="round" stroke="#fc8d3d" pathLength={1} />
                 </svg>
-                <span>{done ? "Foundation laid" : "Press and hold to lay the foundation"}</span>
+                <span>{done ? "Fundação concluída" : "Prima e mantenha para lançar a fundação"}</span>
               </button>
               <span className="text-[0.9rem] text-muted" id="holdnote">
-                {done ? "Four steps, one calm build." : "Hold until the plan is drawn."}
+                {done ? "Quatro passos, uma obra tranquila." : "Mantenha até a planta ficar desenhada."}
               </span>
             </div>
           </div>

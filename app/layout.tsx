@@ -11,24 +11,26 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Aldervale · Custom Homes in Stone, Glass and Timber",
+  title: "Constungola · Casas por medida em pedra, vidro e madeira",
   description:
-    "Aldervale builds private homes in stone, glass and timber. One fixed price, one builder you can call, and an update every Friday.",
+    "A Constungola constrói casas particulares em pedra, vidro e madeira. Um preço fixo, um construtor a quem pode ligar e notícias da obra todas as sextas-feiras.",
   icons: { icon: "/icon.svg" },
   openGraph: {
     type: "website",
     url: "/",
-    title: "Aldervale · Custom Homes",
-    description: "Private homes in stone, glass and timber. One fixed price, one builder you can call.",
+    siteName: "Constungola",
+    locale: "pt_AO",
+    title: "Constungola · Casas por medida",
+    description: "Casas particulares em pedra, vidro e madeira. Um preço fixo, um construtor a quem pode ligar.",
     images: [{ url: "/assets/hero-house.jpg", width: 1920, height: 1080 }],
   },
 };
 
-export const viewport: Viewport = { themeColor: "#141b22" };
+export const viewport: Viewport = { themeColor: "#0d274c" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${figtree.variable} ${plexMono.variable}`}>
+    <html lang="pt-AO" className={`${archivo.variable} ${figtree.variable} ${plexMono.variable}`}>
       <body>{children}</body>
     </html>
   );

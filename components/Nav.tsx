@@ -27,13 +27,13 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className={`nav fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-6 px-(--pad) py-[18px] ${solid ? "solid" : ""}`}>
+    <header className={`nav fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-6 max-[480px]:gap-3 px-(--pad) py-[18px] ${solid ? "solid" : ""}`}>
       <Brand />
-      <nav aria-label="Main">
-        <ul className="hidden list-none items-baseline gap-[30px] min-[901px]:flex">
+      <nav aria-label="Principal">
+        <ul className="hidden list-none items-baseline gap-[30px] min-[1001px]:flex">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
-              <a className="text-[0.9rem] text-muted no-underline transition-colors duration-300 hover:text-ink" href={l.href}>
+              <a className="whitespace-nowrap text-[0.9rem] text-muted no-underline transition-colors duration-300 hover:text-ink" href={l.href}>
                 {l.label}
               </a>
             </li>
@@ -41,8 +41,10 @@ export default function Nav() {
         </ul>
       </nav>
       <a className="btn btn-primary" href="#visit">
-        <span className="max-[420px]:hidden">Book a site visit</span>
-        <span className="min-[421px]:hidden">Book a visit</span>
+        <span className="whitespace-nowrap">
+          Agendar<span className="max-[420px]:hidden"> visita</span>
+          <span className="max-[1199px]:hidden"> ao terreno</span>
+        </span>
       </a>
     </header>
   );

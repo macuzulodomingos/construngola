@@ -1,4 +1,4 @@
-# Aldervale
+# Constungola
 
 Next.js (App Router) + React + TypeScript + Tailwind CSS v4 + three.js.
 
@@ -10,7 +10,7 @@ npm run dev      # http://localhost:3000
 npm run build && npm start
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the live address (for example `https://aldervale.com`) so share previews get absolute image links.
+Set `NEXT_PUBLIC_SITE_URL` to the live address (for example `https://constungola.com`) so share previews get absolute image links.
 
 ## Where things are
 
@@ -24,8 +24,12 @@ Set `NEXT_PUBLIC_SITE_URL` to the live address (for example `https://aldervale.c
 | `lib/hero-gates.ts` | When the hero becomes a still photo (phones, portrait tablets, reduced motion) |
 | `components/HowWeBuild.tsx` | Press and hold floor plan |
 | `components/Faq.tsx`, `components/Visit.tsx` | Questions accordion and booking form |
-| `components/Sections.tsx` | Promise, The Ridge House, Materials, Owners, Footer |
+| `components/Sections.tsx` | Promise, Casa da Serra, Materials, Owners, Footer |
 | `public/assets/` | Images. `house.webp` is the cutout the 3D scene uses |
+
+## Language
+
+All visitor-facing text is Angolan Portuguese (`pt-AO`, pre-1990 spelling: *projecto*, *arquitecto*), written directly in the components. Code and comments stay in English.
 
 ## Things to finish
 

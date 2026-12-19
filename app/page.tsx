@@ -14,7 +14,7 @@ export default function Home() {
         className="fixed top-[-60px] left-4 z-[100] rounded-lg bg-accent px-4 py-2.5 text-accent-ink no-underline transition-[top] duration-300 focus:top-4"
         href="#main"
       >
-        Skip to content
+        Saltar para o conteúdo
       </a>
       <Environment />
       <Nav />

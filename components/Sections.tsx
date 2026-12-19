@@ -6,9 +6,9 @@ const twoColStack = "max-[860px]:grid-cols-1";
 
 /* ---------------- promise ---------------- */
 const PILLARS = [
-  { n: "01", t: "Fixed price", p: "One number, signed before the first stone. If it changes, it is because you changed it." },
-  { n: "02", t: "One person, start to finish", p: "Your project lead answers the phone. The same voice from the first visit to the keys." },
-  { n: "03", t: "Friday updates", p: "Photos, progress and next week's plan, every Friday. You will never have to chase us." },
+  { n: "01", t: "Preço fixo", p: "Um único valor, assinado antes da primeira pedra. Se mudar, é porque pediu uma alteração." },
+  { n: "02", t: "Uma pessoa, do início ao fim", p: "O seu gestor de projecto atende o telefone. A mesma voz, da primeira visita às chaves." },
+  { n: "03", t: "Notícias à sexta-feira", p: "Fotografias, progresso e o plano da semana seguinte, todas as sextas-feiras. Nunca terá de andar atrás de nós." },
 ];
 
 export function PromiseSection() {
@@ -16,9 +16,9 @@ export function PromiseSection() {
     <section id="promise" className="live-scope relative pt-[clamp(100px,14vh,160px)] pb-[clamp(80px,12vh,140px)]">
       <div className="wrap">
         <div className={`rv mb-14 grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] items-end gap-10 ${twoColStack}`}>
-          <h2 className="display h2 part max-w-[14ch]">Calm, from the first stone to the keys.</h2>
+          <h2 className="display h2 part max-w-[14ch]">Tranquilidade, da primeira pedra às chaves.</h2>
           <div className="part">
-            <Survey label="12.40 m" />
+            <Survey label="12,40 m" />
           </div>
         </div>
         <div className="rv grid grid-cols-3 border-t border-line max-[860px]:grid-cols-1">
@@ -52,7 +52,7 @@ export function Homes() {
             <Image
               className="kb h-full w-full object-cover"
               src="/assets/hero-ending.jpg"
-              alt="The Ridge House at blue hour: a long limestone and glass home with warm lit windows above a still pool"
+              alt="A Casa da Serra à hora azul: uma casa comprida em calcário e vidro, com janelas de luz quente sobre uma piscina serena"
               width={1920}
               height={1080}
               sizes="(max-width: 900px) 100vw, 66vw"
@@ -61,30 +61,30 @@ export function Homes() {
           <div
             className={`part relative z-[2] col-[8/13] row-1 rounded-md border border-line bg-panel/90 p-[clamp(28px,3vw,48px)] backdrop-blur-[10px] ${full} max-[900px]:mx-4 max-[900px]:-mt-[60px]`}
           >
-            <span className={kick}>Selected home</span>
-            <h2 className="display mb-[18px] text-[clamp(1.9rem,3vw,2.8rem)]">The Ridge House</h2>
+            <span className={kick}>Casa em destaque</span>
+            <h2 className="display mb-[18px] text-[clamp(1.9rem,3vw,2.8rem)]">Casa da Serra</h2>
             <p className="max-w-[42ch] text-muted">
-              Limestone, oak and twelve metres of glass facing the valley. Fourteen months from first sketch to the evening the owners
-              moved in, on the price they signed.
+              Calcário, carvalho e doze metros de vidro virados para o vale. Catorze meses, do primeiro esboço à noite em que os donos se
+              mudaram, pelo preço que assinaram.
             </p>
             <div className="mono mt-[26px] flex flex-wrap gap-x-[22px] gap-y-2 border-t border-line pt-5 text-ink">
               <span>420 m²</span>
-              <span>4 bedrooms</span>
-              <span>14 months</span>
-              <span>On the signed price</span>
+              <span>4 quartos</span>
+              <span>14 meses</span>
+              <span>Pelo preço assinado</span>
             </div>
           </div>
           <div className={`part col-[1/9] row-2 self-start pt-[18px] ${full}`}>
             <Survey label="N 14° E" />
             <p className="mt-2.5 text-[0.9rem] text-muted">
-              The living room opens fully to the terrace, so the valley becomes the fourth wall.
+              A sala abre-se por completo para o terraço, e o vale passa a ser a quarta parede.
             </p>
           </div>
           <figure className={`part col-[9/13] row-2 -mt-[12%] aspect-[4/3] overflow-hidden rounded-md ${full} max-[900px]:mt-0`}>
             <Image
               className="h-full w-full object-cover"
               src="/assets/interior.jpg"
-              alt="Inside The Ridge House: a limestone and oak living room with a wall of glass at dusk"
+              alt="Interior da Casa da Serra: sala em calcário e carvalho com uma parede de vidro ao anoitecer"
               width={1920}
               height={1440}
               sizes="(max-width: 900px) 100vw, 33vw"
@@ -102,19 +102,19 @@ export function Materials() {
     <section id="materials" className="live-scope relative py-[clamp(80px,12vh,140px)]">
       <div className={`wrap rv grid grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] items-center gap-[clamp(32px,5vw,80px)] ${twoColStack}`}>
         <div>
-          <span className={`${kick} part`}>Materials</span>
-          <h2 className="display h2 part mb-[22px] max-w-[14ch]">Stone that was quarried for your walls.</h2>
+          <span className={`${kick} part`}>Materiais</span>
+          <h2 className="display h2 part mb-[22px] max-w-[14ch]">Pedra extraída para as suas paredes.</h2>
           <p className="part max-w-[46ch] text-muted">
-            We choose every material with you, in person. Local limestone, oak that has dried for two years, glass that keeps winter
-            outside. Nothing is swapped later for something cheaper.
+            Escolhemos cada material consigo, pessoalmente. Calcário local, carvalho que secou durante dois anos, vidro que deixa o calor lá
+            fora. Nada é trocado mais tarde por algo mais barato.
           </p>
-          <Survey label="0.60 m wall" className="part mt-[34px]" />
+          <Survey label="Parede de 0,60 m" className="part mt-[34px]" />
         </div>
         <figure className="part sheen relative aspect-[5/4] overflow-hidden rounded-md max-[860px]:-order-1">
           <Image
             className="h-full w-full object-cover"
             src="/assets/stone.jpg"
-            alt="Close detail of hand-laid limestone meeting an oiled oak beam, lit by soft evening light"
+            alt="Pormenor de calcário assente à mão junto a uma viga de carvalho oleado, sob a luz suave do fim da tarde"
             width={1920}
             height={1536}
             sizes="(max-width: 860px) 100vw, 55vw"
@@ -127,15 +127,15 @@ export function Materials() {
 
 /* ---------------- owners ---------------- */
 const QUOTES = [
-  { q: "We never once had to chase them. The Friday email was the best part of my week.", by: "Owner, The Ridge House" },
-  { q: "The price we signed was the price we paid. I did not know that was possible.", by: "Owner, Hollow Oak House" },
+  { q: "Nunca tivemos de andar atrás deles. O e-mail de sexta-feira era a melhor parte da minha semana.", by: "Cliente, Casa da Serra" },
+  { q: "O preço que assinámos foi o preço que pagámos. Não sabia que isso era possível.", by: "Cliente, Casa do Carvalho" },
 ];
 
 export function Owners() {
   return (
-    <section id="owners" className="live-scope relative py-[clamp(80px,12vh,140px)]" aria-label="What owners say">
+    <section id="owners" className="live-scope relative py-[clamp(80px,12vh,140px)]" aria-label="O que dizem os nossos clientes">
       <div className="wrap">
-        <span className={kick}>What owners say</span>
+        <span className={kick}>O que dizem os nossos clientes</span>
         <div className="rv grid grid-cols-12 gap-6">
           {QUOTES.map((x, i) => (
             <figure
@@ -162,9 +162,9 @@ export function Footer() {
       <div className="wrap">
         <div className="flex flex-wrap items-baseline justify-between gap-7">
           <Brand />
-          <nav aria-label="Footer">
+          <nav aria-label="Rodapé">
             <ul className="flex list-none flex-wrap gap-6">
-              {[...NAV_LINKS, { href: "#visit", label: "Site visit" }].map((l) => (
+              {[...NAV_LINKS, { href: "#visit", label: "Visita ao terreno" }].map((l) => (
                 <li key={l.href}>
                   <a className="no-underline hover:text-ink" href={l.href}>
                     {l.label}
@@ -175,7 +175,7 @@ export function Footer() {
           </nav>
         </div>
         <p className="mt-7 max-w-[70ch] text-[0.85rem]">
-          Aldervale is a fictional brand created for a design project. Images are AI generated. © 2026 Aldervale
+          A Constungola é uma marca fictícia criada para um projecto de design. Imagens geradas por IA. © 2026 Constungola
         </p>
       </div>
     </footer>

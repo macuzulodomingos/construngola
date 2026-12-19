@@ -22,9 +22,9 @@ const BANDS: Band[] = [
     sa: 0.62,
     children: (
       <>
-        <p className="kicker mono">Aldervale · Custom Homes</p>
+        <p className="kicker mono">Constungola · Casas por medida</p>
         <h1 className="display">
-          <BlurText text="Built for the evening you arrive." />
+          <BlurText text="Construída para a noite em que chega a casa." />
         </h1>
       </>
     ),
@@ -38,9 +38,9 @@ const BANDS: Band[] = [
     children: (
       <>
         <h2 className="display">
-          <SplitWords text="One fixed price." em={["fixed"]} seed={1077} />
+          <SplitWords text="Um só preço, fixo." em={["fixo"]} seed={1077} />
         </h2>
-        <p className="sub">Signed before we break ground. No cost-plus surprises.</p>
+        <p className="sub">Assinado antes de a obra começar. Sem surpresas no custo.</p>
       </>
     ),
   },
@@ -54,10 +54,10 @@ const BANDS: Band[] = [
       <>
         <h2 className="display">
           <span className="line">
-            One builder <b>you can call.</b>
+            Um construtor <b>a&nbsp;quem pode ligar.</b>
           </span>
         </h2>
-        <p className="sub">Every Friday, an update you never had to ask for.</p>
+        <p className="sub">Todas as sextas-feiras, notícias da obra sem ter de as pedir.</p>
       </>
     ),
   },
@@ -70,15 +70,15 @@ const BANDS: Band[] = [
     children: (
       <>
         <h2 className="display">
-          <SplitWords text="Your home, exactly as you pictured it." em={["exactly"]} seed={1154} />
+          <SplitWords text="A sua casa, exactamente como a imaginou." em={["exactamente"]} seed={1154} />
         </h2>
-        <p className="sub">Private homes in stone, glass and timber. Built by one small team.</p>
+        <p className="sub">Casas particulares em pedra, vidro e madeira. Construídas por uma pequena equipa.</p>
         <div className="cta-row">
           <a className="btn btn-primary" href="#visit">
-            Book a private site visit <span className="arr" aria-hidden="true">→</span>
+            Agendar visita ao terreno <span className="arr" aria-hidden="true">→</span>
           </a>
           <a className="btn btn-ghost" href="#how">
-            See how we build
+            Ver como construímos
           </a>
         </div>
       </>
@@ -275,7 +275,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={heroRef} id="hero" className="hero" aria-label="Introduction">
+    <section ref={heroRef} id="hero" className="hero" aria-label="Introdução">
       <span id="top" />
       <div ref={stageRef} className="stage">
         <div className="static-bg" aria-hidden="true" />
@@ -315,23 +315,23 @@ export default function Hero() {
               style={{ strokeDashoffset: "var(--ld,126)", transition: "stroke-dashoffset .2s linear" }}
             />
           </svg>
-          <span className="mono">Building the view</span>
+          <span className="mono">A construir a vista</span>
         </div>
         <div className="cue" aria-hidden="true">
-          <span className="mono">Scroll to arrive</span>
+          <span className="mono">Deslize para chegar</span>
           <svg viewBox="0 0 24 24">
             <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.6" />
           </svg>
         </div>
 
         <div className="static-hero">
-          <p className="mono mb-[18px] text-muted">Aldervale · Custom Homes</p>
-          <h1 className="display max-w-[12ch] text-[clamp(2.2rem,8vw,3.6rem)]">Built for the evening you arrive.</h1>
+          <p className="mono mb-[18px] text-muted">Constungola · Casas por medida</p>
+          <h1 className="display max-w-[12ch] text-[clamp(2.2rem,8vw,3.6rem)]">Construída para a noite em que chega a casa.</h1>
           <p className="mt-[18px] max-w-[34ch] text-[1.1rem]">
-            Private homes in stone, glass and timber. One fixed price, one builder you can call.
+            Casas particulares em pedra, vidro e madeira. Um preço fixo, um construtor a quem pode ligar.
           </p>
           <a className="btn btn-primary mt-7" href="#visit">
-            Book a private site visit <span className="arr" aria-hidden="true">→</span>
+            Agendar visita ao terreno <span className="arr" aria-hidden="true">→</span>
           </a>
         </div>
       </div>

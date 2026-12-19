@@ -4,23 +4,23 @@ import { useState } from "react";
 
 const FAQ = [
   {
-    q: "Is the price really fixed?",
-    a: "Yes. You sign one number before we break ground. It only changes if you ask for a change, and you see the cost of that change before you approve it.",
+    q: "O preço é mesmo fixo?",
+    a: "Sim. Assina um único valor antes de a obra começar. Só muda se pedir uma alteração, e fica a saber quanto custa antes de a aprovar.",
   },
   {
-    q: "What if I change my mind during the build?",
-    a: "That happens, and it is fine. Every change comes to you in writing with its price and its effect on the timeline. Nothing goes ahead until you say yes.",
+    q: "E se eu mudar de ideias durante a obra?",
+    a: "Acontece, e não há problema. Cada alteração chega-lhe por escrito, com o preço e o impacto no prazo. Nada avança sem o seu sim.",
   },
-  { q: "How often will I hear from you?", a: "Every Friday, with photos and next week's plan. And your project lead picks up the phone any day of the week." },
+  { q: "Com que frequência vou ter notícias?", a: "Todas as sextas-feiras, com fotografias e o plano da semana seguinte. E o seu gestor de projecto atende o telefone em qualquer dia da semana." },
   {
-    q: "How long does a home take?",
-    a: "Most of our homes take twelve to eighteen months from first sketch to keys. We give you a dated schedule with the fixed price.",
+    q: "Quanto tempo demora uma casa?",
+    a: "A maioria das nossas casas demora entre doze e dezoito meses, do primeiro esboço às chaves. Entregamos-lhe um calendário com datas, juntamente com o preço fixo.",
   },
   {
-    q: "Do you only build on land I already own?",
-    a: "No. If you are still looking, we can walk plots with you and tell you what each one would really cost to build on.",
+    q: "Só constroem em terrenos que já sejam meus?",
+    a: "Não. Se ainda está à procura, podemos visitar terrenos consigo e dizer-lhe quanto custaria realmente construir em cada um.",
   },
-  { q: "What warranty do I get?", a: "Ten years on the structure, two years on everything else, in writing, with the same team answering." },
+  { q: "Que garantia tenho?", a: "Dez anos na estrutura e dois anos em tudo o resto, por escrito, com a mesma equipa a responder." },
 ];
 
 export default function Faq() {
@@ -37,8 +37,8 @@ export default function Faq() {
     <section id="faq" className="live-scope relative py-[clamp(80px,12vh,140px)]">
       <div className="wrap grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] gap-[clamp(32px,5vw,80px)] max-[860px]:grid-cols-1">
         <div className="rv">
-          <span className="mono part mb-[18px] block text-accent">Questions</span>
-          <h2 className="display h2 part max-w-[10ch]">Before you call us.</h2>
+          <span className="mono part mb-[18px] block text-accent">Perguntas</span>
+          <h2 className="display h2 part max-w-[10ch]">Antes de nos ligar.</h2>
         </div>
         <div className="border-t border-line">
           {FAQ.map((x, i) => {

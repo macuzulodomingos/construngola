@@ -1,4 +1,4 @@
-// Aldervale hero: the house photo is projected onto a 3D shape of its own walls and ground,
+// Constungola hero: the house photo is projected onto a 3D shape of its own walls and ground,
 // so a real camera can circle and push in. It starts as a glowing line drawing of itself,
 // a scan line builds it into the real house, then the lights come on.
 import * as THREE from "three";
@@ -107,7 +107,7 @@ export function start({ host, onReady }: { host: HTMLElement; onReady?: () => vo
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const fog = new THREE.FogExp2(new THREE.Color("#1a2433"), 0.011);
+  const fog = new THREE.FogExp2(new THREE.Color("#0f2c55"), 0.011);
   scene.fog = fog;
   const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 900);
 
@@ -170,7 +170,7 @@ export function start({ host, onReady }: { host: HTMLElement; onReady?: () => vo
       build: { value: 0 },
       lights: { value: 0 },
       time: { value: 0 },
-      line: { value: new THREE.Color(0.55, 1.25, 1.05) },
+      line: { value: new THREE.Color(1.5, 0.68, 0.24) },
     },
     vertexShader: HOUSE_VERT,
     fragmentShader: HOUSE_FRAG,
@@ -189,10 +189,10 @@ export function start({ host, onReady }: { host: HTMLElement; onReady?: () => vo
     depthWrite: false,
     fog: false,
     uniforms: {
-      top: { value: new THREE.Color("#081120") },
-      mid: { value: new THREE.Color("#1d2d48") },
-      hor: { value: new THREE.Color("#5e6378") },
-      glow: { value: new THREE.Color("#b9835a") },
+      top: { value: new THREE.Color("#06152b") },
+      mid: { value: new THREE.Color("#14396c") },
+      hor: { value: new THREE.Color("#55658a") },
+      glow: { value: new THREE.Color("#fc8d3d") },
       warmth: { value: 0 },
     },
     vertexShader: SKY_VERT,
@@ -222,7 +222,7 @@ export function start({ host, onReady }: { host: HTMLElement; onReady?: () => vo
   }
 
   // ---------- ground ----------
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(320, 64), new THREE.MeshBasicMaterial({ color: "#111a20" }));
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(320, 64), new THREE.MeshBasicMaterial({ color: "#0a2040" }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.02;
   scene.add(ground);
@@ -263,7 +263,7 @@ export function start({ host, onReady }: { host: HTMLElement; onReady?: () => vo
   scene.add(glow);
 
   // survey grid and footprint lines, drawn first
-  const grid = new THREE.GridHelper(90, 45, "#8fc2b0", "#8fc2b0");
+  const grid = new THREE.GridHelper(90, 45, "#fc8d3d", "#fc8d3d");
   const gridMat = grid.material as THREE.LineBasicMaterial;
   gridMat.transparent = true;
   gridMat.opacity = 0;
@@ -271,7 +271,7 @@ export function start({ host, onReady }: { host: HTMLElement; onReady?: () => vo
   grid.position.set(center.x, 0.01, center.z);
   scene.add(grid);
 
-  const fpMat = new THREE.LineBasicMaterial({ color: new THREE.Color(0.75, 1.7, 1.4), transparent: true, depthWrite: false });
+  const fpMat = new THREE.LineBasicMaterial({ color: new THREE.Color(1.9, 0.85, 0.3), transparent: true, depthWrite: false });
   const fpPts: number[] = [];
   const addSeg = (a: THREE.Vector3, b: THREE.Vector3) => fpPts.push(a.x, 0.03, a.z, b.x, 0.03, b.z);
   const c0 = new THREE.Vector3();
@@ -302,7 +302,7 @@ export function start({ host, onReady }: { host: HTMLElement; onReady?: () => vo
     const n = 520;
     const cone = new THREE.ConeGeometry(1, 1, 7);
     cone.translate(0, 0.5, 0);
-    const im = new THREE.InstancedMesh(cone, new THREE.MeshBasicMaterial({ color: "#18232c" }), n);
+    const im = new THREE.InstancedMesh(cone, new THREE.MeshBasicMaterial({ color: "#0c2547" }), n);
     const m = new THREE.Matrix4();
     const q = new THREE.Quaternion();
     const s = new THREE.Vector3();
