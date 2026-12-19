@@ -170,7 +170,7 @@ export default function HowWeBuild() {
               role="img"
               aria-label="A floor plan that draws itself as you hold the button"
             >
-              <g className="grid" aria-hidden="true">
+              <g className="plan-grid" aria-hidden="true">
                 {[40, 120, 200, 280].map((y) => (
                   <line key={`h${y}`} x1="0" y1={y} x2="480" y2={y} />
                 ))}

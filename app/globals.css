@@ -242,7 +242,7 @@
 
   /* ---------- floor plan and the hold ---------- */
   .plan { --hp: 0; }
-  .plan .grid line { stroke: rgba(237, 231, 220, 0.05); }
+  .plan .plan-grid line { stroke: rgba(237, 231, 220, 0.05); }
   .plan .p {
     fill: none; stroke: var(--color-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     stroke-dasharray: 1; stroke-dashoffset: clamp(0, calc(1 - (var(--hp) - var(--d, 0)) * var(--s, 2)), 1);

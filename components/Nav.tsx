@@ -41,7 +41,8 @@ export default function Nav() {
         </ul>
       </nav>
       <a className="btn btn-primary" href="#visit">
-        Book a site visit
+        <span className="max-[420px]:hidden">Book a site visit</span>
+        <span className="min-[421px]:hidden">Book a visit</span>
       </a>
     </header>
   );
