@@ -25,3 +25,7 @@ Original de cada ficheiro: `https://images.unsplash.com/photo-<id>`
 | fotos/plantas | 1581674662583-5e89b374fae6 |
 | fotos/fissura | 1694415847950-973e7dcca94d |
 | fotos/luanda | 1743172140481-5c7044dd23d6 |
+
+# Mapa
+
+Os contornos das províncias de Angola (`lib/content/angola-map.ts`) vêm do geoBoundaries (https://www.geoboundaries.org), licença CC BY 4.0, simplificados.
