@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 const FAQ = [
   {
@@ -13,17 +13,18 @@ const FAQ = [
   },
   { q: "Com que frequência vou ter notícias?", a: "Todas as sextas-feiras, com fotografias e o plano da semana seguinte. E o seu gestor de projecto atende o telefone em qualquer dia da semana." },
   {
-    q: "Quanto tempo demora uma casa?",
-    a: "A maioria das nossas casas demora entre doze e dezoito meses, do primeiro esboço às chaves. Entregamos-lhe um calendário com datas, juntamente com o preço fixo.",
+    q: "Quanto tempo demora uma obra?",
+    a: "Uma casa nova demora normalmente entre doze e dezoito meses, do primeiro esboço às chaves. Uma remodelação depende do estado do edifício. Em todos os casos, entregamos-lhe um calendário com datas, juntamente com o preço fixo.",
   },
   {
-    q: "Só constroem em terrenos que já sejam meus?",
-    a: "Não. Se ainda está à procura, podemos visitar terrenos consigo e dizer-lhe quanto custaria realmente construir em cada um.",
+    q: "Também fazem obras comerciais e remodelações?",
+    a: "Sim. Construímos escritórios, lojas e armazéns, e ampliamos ou recuperamos edifícios existentes. O método e o preço fixo são os mesmos.",
   },
   { q: "Que garantia tenho?", a: "Dez anos na estrutura e dois anos em tudo o resto, por escrito, com a mesma equipa a responder." },
 ];
 
 export default function Faq() {
+  const uid = useId();
   const [open, setOpen] = useState<Set<number>>(new Set());
   const toggle = (i: number) =>
     setOpen((prev) => {
@@ -34,7 +35,7 @@ export default function Faq() {
     });
 
   return (
-    <section id="faq" className="live-scope relative py-[clamp(80px,12vh,140px)]">
+    <section id="faq" className="live-scope tone-paper relative py-[clamp(80px,12vh,140px)]">
       <div className="wrap grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] gap-[clamp(32px,5vw,80px)] max-[860px]:grid-cols-1">
         <div className="rv">
           <span className="mono part mb-[18px] block text-accent">Perguntas</span>
@@ -47,16 +48,16 @@ export default function Faq() {
               <div key={x.q} className={`qa border-b border-line ${isOpen ? "open" : ""}`}>
                 <button
                   type="button"
-                  id={`q${i}`}
+                  id={`${uid}q${i}`}
                   aria-expanded={isOpen}
-                  aria-controls={`a${i}`}
+                  aria-controls={`${uid}a${i}`}
                   onClick={() => toggle(i)}
                   className="wide flex w-full cursor-pointer items-baseline justify-between gap-5 border-0 bg-transparent py-6 text-left text-[1.08rem] font-semibold tracking-[-0.01em] transition-colors duration-300 hover:text-accent-hover"
                 >
                   {x.q}
                   <span className="pm relative h-3.5 w-3.5 flex-none" aria-hidden="true" />
                 </button>
-                <div className="qa-a" id={`a${i}`} role="region" aria-labelledby={`q${i}`}>
+                <div className="qa-a" id={`${uid}a${i}`} role="region" aria-labelledby={`${uid}q${i}`}>
                   <div>
                     <p className="max-w-[58ch] pb-6 text-muted">{x.a}</p>
                   </div>

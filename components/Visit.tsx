@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { SERVICES } from "@/lib/content/services";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -8,7 +9,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * Booking form. It only shows a thank-you state for now: nothing is sent anywhere.
  * To make it real, post the form data to a route handler (app/api/visit/route.ts) or a form service in onSubmit.
  */
-export default function Visit() {
+export default function Visit({ as: H = "h2" }: { as?: "h1" | "h2" }) {
+  const uid = useId();
   const [sent, setSent] = useState(false);
   const [invalid, setInvalid] = useState<"name" | "email" | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -43,9 +45,9 @@ export default function Visit() {
       </div>
       <div className="wrap relative grid grid-cols-2 items-start gap-[clamp(32px,5vw,80px)] max-[860px]:grid-cols-1">
         <div className="rv">
-          <span className="mono part mb-[18px] block text-accent">Visita privada ao terreno</span>
-          <h2 className="display h2 part mb-5 max-w-[12ch] [text-shadow:var(--tshadow)]">Vamos percorrer o seu terreno juntos.</h2>
-          <p className="part max-w-[52ch] text-[1.1rem] text-ink/85">Aceitamos seis casas por ano. Fale-nos um pouco da sua.</p>
+          <span className="mono part mb-[18px] block text-accent">Visita ao local</span>
+          <H className="display h2 part mb-5 max-w-[12ch] [text-shadow:var(--tshadow)]">Vamos ver o local juntos.</H>
+          <p className="part max-w-[52ch] text-[1.1rem] text-ink/85">Aceitamos poucas obras de cada vez. Fale-nos um pouco da sua.</p>
         </div>
 
         <form
@@ -56,20 +58,29 @@ export default function Visit() {
           {!sent ? (
             <>
               <div className="grid gap-2">
-                <label className={label} htmlFor="fn">O seu nome</label>
-                <input ref={nameRef} className="field" id="fn" name="name" autoComplete="name" placeholder="Nome completo" required aria-invalid={invalid === "name" || undefined} />
+                <label className={label} htmlFor={`${uid}fn`}>O seu nome</label>
+                <input ref={nameRef} className="field" id={`${uid}fn`} name="name" autoComplete="name" placeholder="Nome completo" required aria-invalid={invalid === "name" || undefined} />
               </div>
               <div className="grid gap-2">
-                <label className={label} htmlFor="fe">E-mail</label>
-                <input ref={emailRef} className="field" id="fe" name="email" type="email" autoComplete="email" placeholder="nome@exemplo.com" required aria-invalid={invalid === "email" || undefined} />
+                <label className={label} htmlFor={`${uid}fe`}>E-mail</label>
+                <input ref={emailRef} className="field" id={`${uid}fe`} name="email" type="email" autoComplete="email" placeholder="nome@exemplo.com" required aria-invalid={invalid === "email" || undefined} />
               </div>
               <div className="grid gap-2">
-                <label className={label} htmlFor="fl">Onde fica o terreno?</label>
-                <input className="field" id="fl" name="land" placeholder="Cidade ou província" />
+                <label className={label} htmlFor={`${uid}fl`}>Onde fica a obra?</label>
+                <input className="field" id={`${uid}fl`} name="land" placeholder="Cidade ou província" />
               </div>
               <div className="grid gap-2">
-                <label className={label} htmlFor="fb">Orçamento aproximado</label>
-                <select className="field" id="fb" name="budget" defaultValue="Ainda não sei">
+                <label className={label} htmlFor={`${uid}ft`}>Tipo de obra</label>
+                <select className="field" id={`${uid}ft`} name="service" defaultValue="Ainda não sei">
+                  {SERVICES.map((s) => (
+                    <option key={s.slug}>{s.title}</option>
+                  ))}
+                  <option>Ainda não sei</option>
+                </select>
+              </div>
+              <div className="col-span-full grid gap-2">
+                <label className={label} htmlFor={`${uid}fb`}>Orçamento aproximado</label>
+                <select className="field" id={`${uid}fb`} name="budget" defaultValue="Ainda não sei">
                   <option>Menos de 1,5 M</option>
                   <option>De 1,5 M a 3 M</option>
                   <option>Mais de 3 M</option>
@@ -77,8 +88,8 @@ export default function Visit() {
                 </select>
               </div>
               <div className="col-span-full grid gap-2">
-                <label className={label} htmlFor="fm">Há algo que devamos saber?</label>
-                <textarea className="field min-h-24 resize-y" id="fm" name="message" placeholder="Uma vista de que gosta, uma data que tem em mente..." />
+                <label className={label} htmlFor={`${uid}fm`}>Há algo que devamos saber?</label>
+                <textarea className="field min-h-24 resize-y" id={`${uid}fm`} name="message" placeholder="O que quer construir, uma data que tem em mente..." />
               </div>
               <button className="btn btn-primary pulse relative col-span-full justify-self-start" type="submit">
                 Agendar a minha visita <span className="arr" aria-hidden="true">→</span>

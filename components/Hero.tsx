@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import type { Hero3D } from "@/lib/hero3d";
 import { HERO_GATES, clamp, easeOut, heroProgress, smoothstep } from "@/lib/hero-gates";
 import { BlurText, SplitWords } from "./SplitText";
@@ -22,9 +23,9 @@ const BANDS: Band[] = [
     sa: 0.62,
     children: (
       <>
-        <p className="kicker mono">Constungola · Casas por medida</p>
+        <p className="kicker mono">Constungola · Construção geral</p>
         <h1 className="display">
-          <BlurText text="Construída para a noite em que chega a casa." />
+          <BlurText text="Construímos para durar gerações." />
         </h1>
       </>
     ),
@@ -70,16 +71,16 @@ const BANDS: Band[] = [
     children: (
       <>
         <h2 className="display">
-          <SplitWords text="A sua casa, exactamente como a imaginou." em={["exactamente"]} seed={1154} />
+          <SplitWords text="A sua obra, exactamente como a imaginou." em={["exactamente"]} seed={1154} />
         </h2>
-        <p className="sub">Casas particulares em pedra, vidro e madeira. Construídas por uma pequena equipa.</p>
+        <p className="sub">Casas, espaços comerciais e remodelações, da fundação à cobertura.</p>
         <div className="cta-row">
-          <a className="btn btn-primary" href="#visit">
-            Agendar visita ao terreno <span className="arr" aria-hidden="true">→</span>
-          </a>
-          <a className="btn btn-ghost" href="#how">
-            Ver como construímos
-          </a>
+          <Link className="btn btn-primary" href="/contacto">
+            Agendar visita <span className="arr" aria-hidden="true">→</span>
+          </Link>
+          <Link className="btn btn-ghost" href="/servicos">
+            Ver os serviços
+          </Link>
         </div>
       </>
     ),
@@ -325,14 +326,14 @@ export default function Hero() {
         </div>
 
         <div className="static-hero">
-          <p className="mono mb-[18px] text-muted">Constungola · Casas por medida</p>
-          <h1 className="display max-w-[12ch] text-[clamp(2.2rem,8vw,3.6rem)]">Construída para a noite em que chega a casa.</h1>
+          <p className="mono mb-[18px] text-muted">Constungola · Construção geral</p>
+          <h1 className="display max-w-[12ch] text-[clamp(2.2rem,8vw,3.6rem)]">Construímos para durar gerações.</h1>
           <p className="mt-[18px] max-w-[34ch] text-[1.1rem]">
-            Casas particulares em pedra, vidro e madeira. Um preço fixo, um construtor a quem pode ligar.
+            Casas, espaços comerciais e remodelações. Um preço fixo, um construtor a quem pode ligar.
           </p>
-          <a className="btn btn-primary mt-7" href="#visit">
-            Agendar visita ao terreno <span className="arr" aria-hidden="true">→</span>
-          </a>
+          <Link className="btn btn-primary mt-7" href="/contacto">
+            Agendar visita <span className="arr" aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>

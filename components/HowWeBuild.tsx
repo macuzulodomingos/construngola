@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const STEPS = [
-  { t: "Percorrer o terreno", p: "Visitamos o terreno consigo, ouvimos e dizemos-lhe com honestidade o que ali se pode construir." },
-  { t: "Desenhar e fixar o preço", p: "Os nossos arquitectos desenham a casa consigo. Depois, um preço fixo, linha a linha, antes de se construir seja o que for." },
+  { t: "Ver o local", p: "Visitamos o terreno ou o edifício consigo, ouvimos e dizemos-lhe com honestidade o que ali se pode fazer." },
+  { t: "Desenhar e fixar o preço", p: "Os nossos arquitectos desenham a obra consigo. Depois, um preço fixo, linha a linha, antes de se construir seja o que for." },
   { t: "Construir, às claras", p: "Um encarregado de obra a tempo inteiro, notícias à sexta-feira e uma obra que pode visitar sempre que quiser." },
-  { t: "A noite em que chega a casa", p: "Uma visita guiada, as chaves e uma garantia estrutural de dez anos, por escrito." },
+  { t: "Entregar as chaves", p: "Uma vistoria conjunta, as chaves e uma garantia estrutural de dez anos, por escrito." },
 ];
 
 type Line = { d: string; delay: number; speed: number; variant?: "thin" | "acc" };
@@ -152,7 +152,7 @@ export default function HowWeBuild() {
   return (
     <section
       id="how"
-      className="live-scope relative bg-[linear-gradient(180deg,transparent,rgba(19,51,98,.55)_18%,rgba(19,51,98,.55)_82%,transparent)] py-[clamp(100px,14vh,170px)]"
+      className="live-scope tone-paper relative py-[clamp(100px,14vh,170px)]"
     >
       <div
         className={`wrap grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center gap-[clamp(40px,6vw,96px)] max-[900px]:grid-cols-1 ${done ? "complete" : ""}`}
@@ -162,7 +162,7 @@ export default function HowWeBuild() {
             <span className="mono mb-[18px] block text-accent">O método</span>
             <h2 className="display h2 mb-4">Como construímos</h2>
           </div>
-          <div className="part relative rounded-md border border-line bg-canvas/60 p-[clamp(18px,3vw,36px)]">
+          <div className="part relative rounded-md border border-line bg-panel p-[clamp(18px,3vw,36px)]">
             <svg
               ref={planRef}
               className="plan block h-auto w-full"
